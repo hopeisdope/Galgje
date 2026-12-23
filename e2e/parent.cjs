@@ -106,11 +106,11 @@ const scenarios = {
     await p.waitForSelector('.preview:not([hidden])');
     await tap(p, '.restore-starters');
     r.check(!(await p.locator('.preview').isVisible()), 'startwoorden terug sluit een openstaand voorbeeld');
-    r.check((await levels(p)).flat().length === 61, 'startwoorden aangevuld, eigen woorden blijven');
-    await p.setInputFiles('.file-input', { name: 'x.txt', mimeType: 'text/plain', buffer: Buffer.from('{"kind":"galgje-woorden","version":1,"levels":[[{"text":"<img src=x onerror=alert(1)>"},{"text":"slang","emoji":"<b>"}],[],[],[]]}') });
+    r.check((await levels(p)).flat().length === 161, 'startwoorden aangevuld, eigen woorden blijven');
+    await p.setInputFiles('.file-input', { name: 'x.txt', mimeType: 'text/plain', buffer: Buffer.from('{"kind":"galgje-woorden","version":1,"levels":[[{"text":"<img src=x onerror=alert(1)>"},{"text":"draak","emoji":"<b>"}],[],[],[]]}') });
     await p.waitForSelector('.preview:not([hidden])');
     await tap(p, '.merge');
-    r.check((await levels(p))[0].includes('slang') && !(await p.evaluate(() => document.querySelector('.parent-screen img'))), 'html in een bestand wordt nooit uitgevoerd');
+    r.check((await levels(p))[0].includes('draak') && !(await p.evaluate(() => document.querySelector('.parent-screen img'))), 'html in een bestand wordt nooit uitgevoerd');
     fs.rmSync(file);
     await ctx.close();
     await other.ctx.close();

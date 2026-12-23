@@ -113,7 +113,7 @@ Achter dezelfde poort als TaalWereld: 2 seconden vasthouden, dan een keersom.
   Toegestaan: letters, de accenten uit §3, koppelteken, spatie en apostrof. De app maakt kleine
   letters, zet een krulapostrof (iPad-toetsenbord) om naar een rechte en normaliseert naar NFC. Een woord staat in hooguit één niveau; bij een dubbel
   woord biedt de app aan het te verplaatsen.
-- Startlijst: ± 15 woorden met emoji per niveau. Het zijn gewone woorden: ook die zijn te
+- Startlijst: 40 woorden met emoji per niveau. Het zijn gewone woorden: ook die zijn te
   verwijderen en komen na een update niet terug. "Startwoorden terugzetten" voegt alleen de
   ontbrekende toe.
 

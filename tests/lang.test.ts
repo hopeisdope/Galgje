@@ -85,12 +85,12 @@ describe('lettergrepen (schatting)', () => {
 });
 
 describe('startwoorden', () => {
-  it('15 per niveau, geldig, met uniek plaatje en in het goede niveau', () => {
-    expect(STARTER_WORDS.map((w) => w.length)).toEqual([15, 15, 15, 15]);
+  it('40 per niveau, geldig, met uniek plaatje en in het goede niveau', () => {
+    expect(STARTER_WORDS.map((w) => w.length)).toEqual([40, 40, 40, 40]);
     const parsed = parseWordList(JSON.parse(JSON.stringify(STARTER_WORDS)))!;
-    expect(countWords(parsed)).toBe(60);
+    expect(countWords(parsed)).toBe(160);
     expect(parsed).toEqual(STARTER_WORDS);
-    expect(new Set(STARTER_WORDS.flat().map((w) => w.emoji)).size).toBe(60);
+    expect(new Set(STARTER_WORDS.flat().map((w) => w.emoji)).size).toBe(160);
     STARTER_WORDS.forEach((words, i) => words.forEach((w) => expect([w.text, Math.min(4, estimateSyllables(w.text))]).toEqual([w.text, i + 1])));
   });
   it('klanksplitsing nagekeken voor de lastige woorden', () => {
