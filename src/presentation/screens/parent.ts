@@ -63,6 +63,8 @@ export function parentScreen(ctx: ParentContext): Screen {
   }
 
   function show(): void {
+    window.clearTimeout(undoTimer);
+    undo = null;
     const tabButton = (id: typeof tab, label: string) => {
       const button = bigButton(label, () => { tab = id; show(); }, 'nav-button');
       button.setAttribute('aria-pressed', String(tab === id));
@@ -127,7 +129,8 @@ export function parentScreen(ctx: ParentContext): Screen {
       const text = normalizeWord(input.value);
       if (text !== partsFor) {
         partsFor = text;
-        parts = splitWord(text, 'klanken');
+        // Een eerder verbeterde splitsing blijft staan, ook bij verplaatsen.
+        parts = [...(findWord(ctx.list(), text)?.word.sounds ?? splitWord(text, 'klanken'))];
       }
       drawUnits();
       const word = current();
@@ -321,7 +324,9 @@ export function parentScreen(ctx: ParentContext): Screen {
     /** Vervangt de hele lijst en bewaart eerst de huidige als vorige lijst. */
     function swap(next: WordList, done: string): void {
       const current = ctx.list();
-      if (!ctx.keepPrevious(current)) return tell(`${SAVE_FAILED} Er is niets gewijzigd.`, true);
+      // Twee keer hetzelfde inlezen mag de echte vorige lijst niet wegdrukken.
+      const same = toFileText(current) === toFileText(next);
+      if (!same && !ctx.keepPrevious(current)) return tell(`${SAVE_FAILED} Er is niets gewijzigd.`, true);
       if (!ctx.setList(next)) return tell(SAVE_FAILED, true);
       preview.hidden = true;
       refresh();
@@ -329,7 +334,7 @@ export function parentScreen(ctx: ParentContext): Screen {
     }
 
     function showPreview(name: string, incoming: WordList): void {
-      const { list: merged, added, present } = mergeLists(ctx.list(), incoming);
+      const { added, present } = mergeLists(ctx.list(), incoming);
       const total = countWords(incoming);
       const ask = (confirming: boolean) => {
         const text = confirming
@@ -338,7 +343,8 @@ export function parentScreen(ctx: ParentContext): Screen {
         const left = confirming
           ? bigButton('Annuleren', () => ask(false), 'action dark cancel-replace')
           : bigButton('Toevoegen', () => {
-              if (!ctx.setList(merged)) return tell(SAVE_FAILED, true);
+              // Opnieuw samenvoegen: de lijst kan intussen gewijzigd zijn.
+              if (!ctx.setList(mergeLists(ctx.list(), incoming).list)) return tell(SAVE_FAILED, true);
               preview.hidden = true;
               tell(`${nWords(added)} toegevoegd.`);
             }, 'action dark merge');
@@ -376,9 +382,10 @@ export function parentScreen(ctx: ParentContext): Screen {
     const starters = bigButton('Startwoorden terugzetten', () => {
       const { list, added } = mergeLists(ctx.list(), STARTER_WORDS);
       if (added && !ctx.setList(list)) return tell(SAVE_FAILED, true);
+      preview.hidden = true;
       tell(added ? `${nWords(added)} teruggezet.` : 'Alle startwoorden staan er al.');
     }, 'action restore-starters');
-    starters.disabled = locked;
+    share.disabled = starters.disabled = locked;
     refresh();
 
     const sharing = el('section', { class: 'panel share-panel' },

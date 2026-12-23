@@ -14,6 +14,8 @@ import type { Screen } from './types';
 
 /** Na zoveel fouten vraagt de hulpknop om aandacht. */
 const HINT_AFTER = 3;
+/** Zo lang na een nieuw woord tellen toetsen niet: een dubbeltik op Verder raakt anders een letter. */
+const SETTLE_MS = 300;
 
 export interface GameOptions {
   words: readonly Word[];
@@ -37,6 +39,7 @@ export function gameScreen(options: GameOptions): Screen {
   let game: Game = newGame([], settings.balloons);
   let hintOpen = false;
   let letterGiven = false;
+  let startedAt = 0;
   let layout: GameLayout;
   let scene: Scene;
   /** Toetsen die al op het bord stonden, zodat alleen nieuwe letters opspringen. */
@@ -79,6 +82,7 @@ export function gameScreen(options: GameOptions): Screen {
     game = newGame(toUnits(word.text, settings.keys, word.sounds), settings.balloons);
     hintOpen = false;
     letterGiven = false;
+    startedAt = index ? performance.now() : -SETTLE_MS;
     shown = [];
     scene = balloonScene(settings.balloons);
     sceneBox.replaceChildren(scene.el);
@@ -90,6 +94,7 @@ export function gameScreen(options: GameOptions): Screen {
   }
 
   function onKey(key: string): void {
+    if (performance.now() - startedAt < SETTLE_MS) return;
     const { game: after, result } = press(game, key);
     if (result === 'niets') return;
     game = after;

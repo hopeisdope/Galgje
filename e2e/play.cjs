@@ -41,6 +41,9 @@ const scenarios = {
     r.check((await page.locator('.stars').getAttribute('data-stars')) === '2', '3 van 5 geraden = 2 sterren');
     await tap(page, '.result-again');
     r.check((await gameStatus(page)) === 'bezig', 'nog een ronde');
+    await solve(page);
+    await page.evaluate(() => { document.querySelector('.word-end .next-button').click(); document.querySelector('.key[data-key="q"]').click(); });
+    r.check((await balloons(page)) === 8 && (await page.locator('.key.miss').count()) === 0, 'dubbeltik op Verder raakt geen letter');
     await tap(page, '.game-back');
     r.check(await page.locator('.level-screen').isVisible(), 'terug naar de niveaus');
     await ctx.close();

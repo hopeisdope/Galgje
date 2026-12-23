@@ -34,7 +34,7 @@ heeft gehad). Galgje gebruikt vrije woorden en is voor meer leeftijden. De regel
    Zijn alle woorden geweest, dan begint de stapel opnieuw, ook midden in een ronde, maar nooit
    met een woord uit dezelfde ronde. Sterren: 3 bij hooguit één niet geraden woord, 2 als minstens
    de helft is geraden, anders 1.
-6. Terug- en thuisknop in een vaste hoek. Geen tijdsdruk, geen strafpunten.
+6. Terugknop in een vaste hoek; de thuisknop naar de portal staat alleen op het beginscherm. Geen tijdsdruk, geen strafpunten.
 
 ### 2a. Vormgeving (na de ontwerpreview)
 

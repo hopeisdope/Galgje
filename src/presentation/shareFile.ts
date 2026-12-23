@@ -7,7 +7,7 @@ export async function shareText(text: string): Promise<ShareOutcome> {
   const file = new File([text], FILE_NAME, { type: 'text/plain' });
   if (typeof navigator.share === 'function' && navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: 'Woordenlijst Galgje' });
+      await navigator.share({ files: [file] });
       return 'gedeeld';
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') return 'afgebroken';

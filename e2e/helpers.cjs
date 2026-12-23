@@ -61,6 +61,7 @@ const balloons = async (page) => Number(await page.locator('.scene').getAttribut
 /** Raad het woord dat nu op het bord staat, met de toetsen van de letterstand. */
 async function solve(page) {
   const word = await page.locator('.game-screen').getAttribute('data-word');
+  await sleep(320); // vlak na een nieuw woord tellen toetsen nog niet
   const plain = word.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   for (const k of new Set(plain.match(/ij|[a-z]/g))) await key(page, k);
   return word;
@@ -68,6 +69,7 @@ async function solve(page) {
 /** Tik foute letters tot de ballonnen op zijn. */
 async function fail(page) {
   const word = await page.locator('.game-screen').getAttribute('data-word');
+  await sleep(320);
   for (const k of 'qxyzwvcfjpumhkdgbtsrnlaeio') {
     if ((await gameStatus(page)) !== 'bezig') return;
     if (!word.includes(k)) await key(page, k);
